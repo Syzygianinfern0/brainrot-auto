@@ -6,6 +6,10 @@ An Android app (Android 15+) that turns your screen gray after your phone has be
 for 5 minutes, unless you used Google Maps in the 15 minutes before it slept. It is the
 phone counterpart to Offhours.
 
+All of that is adjustable in the app: the minutes asleep (1–30), the apps that keep it off
+(any installed apps, picked from a searchable list), and how recently they count (5–60 min).
+The **Automatic** switch pauses it without uninstalling.
+
 It creates its own mode, **Brain Rot (auto)**, in Settings → Modes: nothing silenced,
 grayscale on, wallpaper dimmed. You can change what the mode does there. The app never turns
 the mode off; you do that from Quick Settings or the app.
