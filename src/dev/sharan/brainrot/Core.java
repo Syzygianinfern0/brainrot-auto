@@ -53,23 +53,30 @@ final class Core {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
-    static void onScreenOff(Context c) {
+    /** Screen off, or the charging screen saver started. Keeps the earlier start if already asleep. */
+    static void onSleep(Context c, boolean dreaming) {
+        if (dreaming) prefs(c).edit().putBoolean("dreaming", true).apply();
+        if (prefs(c).getLong("offAt", 0) != 0) return;
         long now = System.currentTimeMillis();
         prefs(c).edit().putLong("offAt", now).apply();
         AlarmManager am = c.getSystemService(AlarmManager.class);
         am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, now + SLEEP_MS, alarmIntent(c));
-        log(c, "screen off, check in 5 min");
+        log(c, (dreaming ? "screen saver" : "screen off") + ", check in 5 min");
     }
 
     static void onScreenOn(Context c) {
         c.getSystemService(AlarmManager.class).cancel(alarmIntent(c));
-        prefs(c).edit().remove("offAt").apply();
+        prefs(c).edit().remove("offAt").remove("dreaming").apply();
+    }
+
+    static boolean asleep(Context c) {
+        return !c.getSystemService(PowerManager.class).isInteractive() || prefs(c).getBoolean("dreaming", false);
     }
 
     /** Called by the alarm 5 minutes after the screen went off. */
     static void onTimer(Context c) {
         long offAt = prefs(c).getLong("offAt", 0);
-        if (offAt == 0 || c.getSystemService(PowerManager.class).isInteractive()) {
+        if (offAt == 0 || !asleep(c)) {
             log(c, "timer fired but screen is on; skipping");
             return;
         }
@@ -87,12 +94,15 @@ final class Core {
         UsageEvents.Event e = new UsageEvents.Event();
         while (ev.hasNextEvent()) {
             ev.getNextEvent(e);
-            if (MAPS.equals(e.getPackageName())) return true;
+            // Only real on-screen use counts; system events (standby bucket, etc.) don't.
+            int t = e.getEventType();
+            if (MAPS.equals(e.getPackageName())
+                    && (t == UsageEvents.Event.ACTIVITY_RESUMED || t == UsageEvents.Event.ACTIVITY_PAUSED)) return true;
         }
         // Maps could have stayed in front since before the window (no events inside it).
         Map<String, android.app.usage.UsageStats> agg = usm.queryAndAggregateUsageStats(since, System.currentTimeMillis());
         android.app.usage.UsageStats s = agg.get(MAPS);
-        return s != null && (s.getLastTimeVisible() >= since || s.getLastTimeForegroundServiceUsed() >= since);
+        return s != null && s.getLastTimeVisible() >= since;
     }
 
     /** Returns the id of our mode, creating it the first time. */

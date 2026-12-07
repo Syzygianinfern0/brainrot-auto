@@ -26,13 +26,26 @@ public class WatchService extends Service {
 
         receiver = new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
-                if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) Core.onScreenOff(c);
-                else Core.onScreenOn(c);
+                switch (i.getAction()) {
+                    case Intent.ACTION_SCREEN_OFF: Core.onSleep(c, false); break;
+                    case Intent.ACTION_DREAMING_STARTED: Core.onSleep(c, true); break;
+                    case Intent.ACTION_DREAMING_STOPPED:
+                        // Either the user woke the phone, or the screen saver gave way to screen-off.
+                        Core.prefs(c).edit().remove("dreaming").apply();
+                        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                            if (getSystemService(android.os.PowerManager.class).isInteractive()) Core.onScreenOn(c);
+                        }, 1500);
+                        break;
+                    default: Core.onScreenOn(c); // SCREEN_ON, USER_PRESENT
+                }
             }
         };
         IntentFilter f = new IntentFilter();
         f.addAction(Intent.ACTION_SCREEN_OFF);
         f.addAction(Intent.ACTION_SCREEN_ON);
+        f.addAction(Intent.ACTION_USER_PRESENT);
+        f.addAction(Intent.ACTION_DREAMING_STARTED);
+        f.addAction(Intent.ACTION_DREAMING_STOPPED);
         registerReceiver(receiver, f, Context.RECEIVER_NOT_EXPORTED);
         Core.ensureRule(this);
         Core.log(this, "watcher started");
