@@ -3,7 +3,7 @@
 <img src="design/icon.png" width="96" align="right">
 
 An Android app (Android 15+) that turns your screen gray after your phone has been asleep
-for 5 minutes, unless you used Google Maps in the 15 minutes before it slept. It is the
+for 5 minutes, unless you used Google Maps or Transit in the 15 minutes before it slept. It is the
 phone counterpart to Offhours.
 
 All of that is adjustable in the app: the minutes asleep (1–30), the apps that keep it off

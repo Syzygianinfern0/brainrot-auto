@@ -47,9 +47,21 @@ final class Core {
     static int windowMinutes(Context c) { return prefs(c).getInt("windowMin", 15); }
     static boolean paused(Context c) { return prefs(c).getBoolean("paused", false); }
 
-    /** Apps that keep the mode off if used recently. Defaults to Google Maps. */
+    static final String TRANSIT = "com.thetransitapp.droid";
+    static final java.util.Set<String> DEFAULT_APPS = java.util.Set.of(MAPS, TRANSIT);
+
+    /** Apps that keep the mode off if used recently. Defaults to Google Maps and Transit. */
     static java.util.Set<String> exceptApps(Context c) {
-        return new java.util.TreeSet<>(prefs(c).getStringSet("exceptApps", java.util.Collections.singleton(MAPS)));
+        java.util.Set<String> saved = prefs(c).getStringSet("exceptApps", null);
+        if (saved == null) return new java.util.TreeSet<>(DEFAULT_APPS);
+        java.util.Set<String> apps = new java.util.TreeSet<>(saved);
+        // 1.2 saved Maps alone as the default; add Transit once for those installs.
+        if (!prefs(c).getBoolean("transitAdded", false)) {
+            if (apps.equals(java.util.Set.of(MAPS))) apps.add(TRANSIT);
+            setExceptApps(c, apps);
+            prefs(c).edit().putBoolean("transitAdded", true).apply();
+        }
+        return apps;
     }
 
     static void setExceptApps(Context c, java.util.Set<String> apps) {
