@@ -7,10 +7,12 @@ export PATH=$JAVA_HOME/bin:$PATH
 SDK=$HOME/Library/Android/sdk
 BT=$SDK/build-tools/37.0.0
 JAR=$SDK/platforms/android-37.0/android.jar
-rm -rf build && mkdir -p build/classes build/dex
-javac --release 17 -cp "$JAR" -d build/classes $(find src -name '*.java')
+rm -rf build && mkdir -p build/classes build/dex build/gen
+"$BT/aapt2" compile --dir res -o build/res.zip
+"$BT/aapt2" link --manifest AndroidManifest.xml -I "$JAR" --min-sdk-version 35 --target-sdk-version 37 \
+  build/res.zip --java build/gen -o build/unsigned.apk
+javac --release 17 -cp "$JAR" -d build/classes $(find src build/gen -name '*.java')
 "$BT/d8" --lib "$JAR" --min-api 35 --output build/dex $(find build/classes -name '*.class')
-"$BT/aapt2" link --manifest AndroidManifest.xml -I "$JAR" --min-sdk-version 35 --target-sdk-version 37 -o build/unsigned.apk
 (cd build/dex && zip -q ../unsigned.apk classes.dex)
 "$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 [ -f debug.keystore ] || keytool -genkeypair -keystore debug.keystore -storepass android -keypass android \

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 108 108">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A2560"/><stop offset="1" stop-color="#110F2B"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0.25" y1="0.1" x2="0.75" y2="0.95">
+      <stop offset="0" stop-color="#FF7AA8"/><stop offset="0.45" stop-color="#FFB36B"/>
+      <stop offset="0.62" stop-color="#C9C4BE"/><stop offset="1" stop-color="#8C8C94"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="54" cy="54" r="54"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="108" height="108" fill="url(#bg)"/>
+    <circle cx="30" cy="28" r="0.9" fill="#fff" opacity=".5"/>
+    <circle cx="80" cy="80" r="0.7" fill="#fff" opacity=".4"/>
+    <circle cx="26" cy="72" r="0.6" fill="#fff" opacity=".35"/>
+    <g transform="translate(54 54) scale(0.88) translate(-54 -54)"><path d="M50.70,30.22 A24,24 0 1,0 77.22,60.06 A20,20 0 1,1 50.70,30.22 Z" fill="url(#moon)"/>
+    <path d="M64,33 h7 l-7,8 h7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M73,25 h4.5 l-4.5,5 h4.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></g>
+  </g>
+</svg>

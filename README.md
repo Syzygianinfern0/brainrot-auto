@@ -1,17 +1,35 @@
-# Brain Rot Auto (Pixel)
+# Brain Rot Auto
 
-Phone counterpart to Offhours. When the screen has been off for 5 minutes and Google Maps
-was not used in the 15 minutes before the screen went off, it switches on the mode
-"Brain Rot (auto)" (grayscale + dim wallpaper, nothing silenced: a copy of the manual
-"Brain Rot" mode). It never turns the mode off; you do that from Quick Settings.
+<img src="design/icon.png" width="96" align="right">
 
-Android only lets an app switch on modes it created itself, so this mode is the app's own;
-it shows in Settings > Modes and can be edited there.
+An Android app (Android 15+) that turns your screen gray after your phone has been asleep
+for 5 minutes, unless you used Google Maps in the 15 minutes before it slept. It is the
+phone counterpart to Offhours.
 
-## Build & install (phone on USB, USB debugging on)
+It creates its own mode, **Brain Rot (auto)**, in Settings → Modes: nothing silenced,
+grayscale on, wallpaper dimmed. You can change what the mode does there. The app never turns
+the mode off; you do that from Quick Settings or the app.
+
+"Asleep" means screen off, always-on display, or the charging screen saver. Waking the phone
+resets the 5-minute timer.
+
+<img src="design/screenshot-setup.png" width="300">
+
+## Install on someone else's phone
+
+1. Download `brainrot-auto-<version>.apk` from the Releases page and open it. Allow installing
+   from that app (Chrome or Files) and tap through Play Protect's "unknown app" warning.
+2. Open **Brain Rot Auto** and tap **Allow** on each setup step: Modes access, Usage access,
+   Unrestricted battery, Notifications (optional).
+3. If a switch is greyed out ("restricted setting"): App info → ⋮ → **Allow restricted
+   settings**, then try again. The app has a button for App info.
+
+## Build & install from this Mac (phone on USB, USB debugging on)
 
     ./build.sh     # javac + d8 + aapt2, no Gradle (JDK: brew openjdk@21, SDK in ~/Library/Android/sdk)
-    ./install.sh   # installs and grants DND access, usage access, battery exemption over adb
+    ./install.sh   # installs and grants every permission over adb, no taps needed
 
-Logs: `adb logcat -s BrainRot`, or open the app. Tunables at the top of `Core.java`.
-Uninstall: `adb uninstall dev.sharan.brainrot` (removes its mode too).
+Updates must be signed with the same key (`debug.keystore`, kept out of git) to install over
+an existing copy. Logs: `adb logcat -s BrainRot`. Timings are at the top of `Core.java`.
+Uninstall: `adb uninstall dev.sharan.brainrot` (removes its mode too). The icon source is
+`design/icon.svg`.

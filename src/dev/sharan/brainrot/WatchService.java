@@ -19,8 +19,8 @@ public class WatchService extends Service {
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel("watch", "Watcher", NotificationManager.IMPORTANCE_MIN));
         Notification n = new Notification.Builder(this, "watch")
-                .setSmallIcon(android.R.drawable.ic_menu_view)
-                .setContentTitle("Brain Rot Auto is watching")
+                .setSmallIcon(R.drawable.ic_stat)
+                .setContentTitle("Watching for sleep")
                 .setOngoing(true).build();
         startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
 
@@ -48,14 +48,14 @@ public class WatchService extends Service {
         f.addAction(Intent.ACTION_DREAMING_STOPPED);
         registerReceiver(receiver, f, Context.RECEIVER_NOT_EXPORTED);
         Core.ensureRule(this);
-        Core.log(this, "watcher started");
+
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) { return START_STICKY; }
 
     @Override public void onDestroy() {
         if (receiver != null) unregisterReceiver(receiver);
-        Core.log(this, "watcher stopped");
+
     }
 
     @Override public IBinder onBind(Intent intent) { return null; }

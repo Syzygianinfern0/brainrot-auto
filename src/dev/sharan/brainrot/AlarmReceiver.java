@@ -6,6 +6,6 @@ import android.content.Intent;
 
 public class AlarmReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent i) {
-        try { Core.onTimer(c); } catch (Exception e) { Core.log(c, "error: " + e); }
+        try { Core.onTimer(c); } catch (Exception e) { android.util.Log.e(Core.TAG, "timer", e); }
     }
 }
