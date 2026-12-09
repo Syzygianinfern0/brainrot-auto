@@ -27,6 +27,7 @@ public class PickerActivity extends Ui {
     static final class App { String pkg, label; Drawable icon; }
 
     private LinearLayout list;
+    private TextView count;
     private final List<App> apps = new ArrayList<>();
     private final Map<String, View> rows = new HashMap<>();
     private Set<String> picked;
@@ -38,16 +39,24 @@ public class PickerActivity extends Ui {
         LinearLayout page = scrollingPage(12);
 
         LinearLayout header = horizontal();
-        TextView back = text("←", 24, TEXT, false);
-        back.setPadding(dp(4), dp(8), dp(16), dp(8));
-        back.setBackground(ripple(rounded(Color.TRANSPARENT, 99, 0)));
+        header.setMinimumHeight(dp(56));
+        TextView back = text("←", 22, TEXT, false);
+        back.setGravity(Gravity.CENTER);
+        back.setContentDescription("Back");
+        back.setBackground(ripple(rounded(Color.TRANSPARENT, R_ROUND, 0), overlay(TEXT)));
         back.setOnClickListener(v -> finish());
-        header.addView(back);
-        header.addView(text("Apps that keep it off", 22, TEXT, true));
-        add(page, header, 0, 6);
+        pressable(back);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(48), dp(48));
+        blp.leftMargin = dp(-8);
+        blp.rightMargin = dp(6);
+        header.addView(back, blp);
+        TextView title = text("Apps that keep it off", 22, TEXT, true);
+        title.setAccessibilityHeading(true);
+        header.addView(title);
+        add(page, header, 0, 4);
 
-        TextView sub = text("If you used any of these in the " + Core.windowMinutes(this)
-                + " minutes before your phone slept, the mode stays off.", 14, MUTED, false);
+        TextView sub = text("If you used one of these in the " + Core.windowMinutes(this)
+                + " minutes before your phone slept, it stays in color.", 16, MUTED, false);
         add(page, sub, 0, 16);
 
         EditText search = new EditText(this);
@@ -56,8 +65,9 @@ public class PickerActivity extends Ui {
         search.setTextColor(TEXT);
         search.setTextSize(16);
         search.setSingleLine(true);
-        search.setPadding(dp(18), dp(12), dp(18), dp(12));
-        search.setBackground(rounded(SUNK, 99, CARD_LINE));
+        search.setMinHeight(dp(52));
+        search.setPadding(dp(18), 0, dp(18), 0);
+        search.setBackground(rounded(SUNK, R_PANEL, OUTLINE));
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             public void onTextChanged(CharSequence s, int a, int b, int c) {}
@@ -68,9 +78,14 @@ public class PickerActivity extends Ui {
         });
         add(page, search, 0, 12);
 
+        count = text("", 13, MUTED, true);
+        count.setPadding(dp(4), 0, 0, 0);
+        add(page, count, 0, 8);
+        updateCount();
+
         list = card();
-        list.setPadding(dp(8), dp(8), dp(8), dp(8));
-        TextView loading = text("Loading apps…", 14, MUTED, false);
+        list.setPadding(dp(6), dp(6), dp(6), dp(6));
+        TextView loading = text("Loading apps…", 15, MUTED, false);
         loading.setPadding(dp(12), dp(12), dp(12), dp(12));
         list.addView(loading);
         add(page, list, 0, 0);
@@ -112,8 +127,9 @@ public class PickerActivity extends Ui {
 
     private View row(App a) {
         LinearLayout row = horizontal();
-        row.setPadding(dp(12), dp(10), dp(12), dp(10));
-        row.setBackground(ripple(rounded(Color.TRANSPARENT, 16, 0)));
+        row.setMinimumHeight(dp(56));
+        row.setPadding(dp(12), dp(6), dp(12), dp(6));
+        row.setBackground(ripple(rounded(Color.TRANSPARENT, R_PANEL, 0), overlay(TEXT)));
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(a.icon);
         LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(dp(36), dp(36));
@@ -122,20 +138,32 @@ public class PickerActivity extends Ui {
         row.addView(text(a.label, 16, TEXT, false), new LinearLayout.LayoutParams(0, -2, 1));
         TextView check = text("", 14, INK, true);
         check.setGravity(Gravity.CENTER);
-        row.addView(check, new LinearLayout.LayoutParams(dp(26), dp(26)));
+        check.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.addView(check, new LinearLayout.LayoutParams(dp(24), dp(24)));
         paint(check, picked.contains(a.pkg));
+        row.setContentDescription(a.label);
+        row.setStateDescription(picked.contains(a.pkg) ? "Picked" : "Not picked");
         row.setOnClickListener(v -> {
             boolean on = !picked.contains(a.pkg);
             if (on) picked.add(a.pkg); else picked.remove(a.pkg);
             Core.setExceptApps(this, picked);
             paint(check, on);
+            row.setStateDescription(on ? "Picked" : "Not picked");
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK);
+            updateCount();
         });
         return row;
     }
 
     private void paint(TextView check, boolean on) {
         check.setText(on ? "✓" : "");
-        check.setBackground(on ? gradient(99) : rounded(Color.TRANSPARENT, 99, FAINT));
+        check.setBackground(on ? rounded(ACCENT, R_ROUND, 0) : rounded(Color.TRANSPARENT, R_ROUND, OUTLINE));
+    }
+
+    private void updateCount() {
+        int n = 0;
+        for (String pkg : picked) if (Core.label(this, pkg) != null) n++; // skip uninstalled ones
+        count.setText(n == 0 ? "None picked, so it always turns gray" : n == 1 ? "1 app picked" : n + " apps picked");
     }
 
     private void filter() {
