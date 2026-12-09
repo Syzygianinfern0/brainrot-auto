@@ -8,9 +8,12 @@
 
 You pick up the phone to check one thing, and twenty minutes of scrolling later you're still on it. A gray screen makes that a lot less fun. Brain Rot Auto turns the screen **gray after the phone has been asleep for 5 minutes**, so the next time you pick it up, the feeds look dull. If you were just using Google Maps or Transit, it leaves the color on, since you probably still need it.
 
+Gray really does help. In a [study of 161 college students](https://doi.org/10.1080/03623319.2020.1737461) (Holte & Ferraro, 2020), switching phones to grayscale cut screen time by about 38 minutes a day, mostly from social media and browsing. A [later study](https://doi.org/10.1177/20501579231212062) (Dekker & Baumgartner, 2024) found 20 fewer minutes a day, and people felt more in control of their phone use and less stressed.
+
 ## What you get
 
 <p align="center"><img src="docs/images/main.png" alt="The app: status card with the Automatic switch, and the four steps that decide when the screen turns gray" width="320"></p>
+<p align="center"><sub>The app takes its colors from your wallpaper, using Android's dynamic color (Material You), so it will look different on your phone.</sub></p>
 
 - It works on its own once set up. Put the phone down, and 5 minutes later it's gray.
 - You pick how long it waits (1 to 30 minutes), which apps keep the color on, and how recently you must have used them.
