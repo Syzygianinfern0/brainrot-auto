@@ -19,6 +19,7 @@ Gray really does help. In a [study of 161 college students](https://doi.org/10.1
 - You pick how long it waits (1 to 30 minutes), which apps keep the color on, and how recently you must have used them.
 - The gray comes from a mode called *Brain Rot (auto)* in Settings → Modes, so you can turn it off from Quick Settings in one tap, or change what the mode does.
 - The *Automatic* switch pauses it without uninstalling.
+- It barely touches the battery. Over 9 hours unplugged on a Pixel, it used about 0.05 mAh (well under 0.01%) and woke the phone briefly about once every 25 minutes.
 
 Want the same thing on your Mac? [Offhours](https://github.com/Syzygianinfern0/offhours) asks what you opened the laptop for after work, and holds you to it.
 
