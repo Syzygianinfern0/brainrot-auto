@@ -27,7 +27,7 @@ Want the same thing on your Mac? [Offhours](https://github.com/Syzygianinfern0/o
 
 You'll need an Android phone on Android 15 or later.
 
-1. Download `brainrot-auto-<version>.apk` from the [latest release](https://github.com/Syzygianinfern0/brainrot-mode/releases/latest) and open it on the phone. Let Chrome or Files install it, and tap through Play Protect's warning about an unknown app.
+1. Download `brainrot-auto-<version>.apk` from the [latest release](https://github.com/Syzygianinfern0/brainrot-auto/releases/latest) and open it on the phone. Let Chrome or Files install it, and tap through Play Protect's warning about an unknown app.
 2. Open Brain Rot Auto and tap *Allow* on each setup step: Modes access, Usage access, Unrestricted battery, and Notifications (optional).
 3. If a switch is grayed out with "restricted setting", open App info (the app has a button for it), tap ⋮ → *Allow restricted settings*, and try again.
 
