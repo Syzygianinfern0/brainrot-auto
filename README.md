@@ -1,35 +1,38 @@
-# Brain Rot Auto
+<p align="center"><img src="design/icon.png" alt="Brain Rot Auto icon" width="128"></p>
 
-<img src="design/icon.png" width="96" align="right" alt="">
+<h1 align="center">Brain Rot Auto</h1>
 
-Brain Rot Auto is an Android app that turns your phone's screen gray after the phone has been asleep for 5 minutes. A gray screen makes scrolling a lot less fun, so picking the phone up "just to check something" stays short. If you were using Google Maps or Transit right before the phone slept, it leaves the color on, because you probably still need it.
+<p align="center">An Android app that turns your phone gray once it's been asleep for a while, so picking it up again is a lot less tempting.</p>
 
-It's the phone counterpart to [Offhours](https://github.com/Syzygianinfern0/offhours), which does something similar for a Mac.
+---
 
-<img src="docs/images/main.png" width="360" alt="The app: status card with the Automatic switch, and the four steps that decide when the screen turns gray">
+You pick up the phone to check one thing, and twenty minutes of scrolling later you're still on it. A gray screen makes that a lot less fun. Brain Rot Auto turns the screen **gray after the phone has been asleep for 5 minutes**, so the next time you pick it up, the feeds look dull. If you were just using Google Maps or Transit, it leaves the color on, since you probably still need it.
 
-You can change all of it in the app: how long the phone sleeps first (1 to 30 minutes), which apps keep the color on, and how recently you must have used them (5 to 60 minutes). The *Automatic* switch pauses it without uninstalling.
+## What you get
 
-The grayscale comes from a mode the app creates in Settings → Modes, called Brain Rot (auto). It silences nothing, turns on grayscale and dims the wallpaper, and you can change that there. The app only turns the mode on. You turn it off from Quick Settings or from the app.
+<p align="center"><img src="docs/images/main.png" alt="The app: status card with the Automatic switch, and the four steps that decide when the screen turns gray" width="320"></p>
 
-It needs Android 15 or later. More detail on settings, permissions and building it yourself is in [docs/details.md](docs/details.md).
+- It works on its own once set up. Put the phone down, and 5 minutes later it's gray.
+- You pick how long it waits (1 to 30 minutes), which apps keep the color on, and how recently you must have used them.
+- The gray comes from a mode called *Brain Rot (auto)* in Settings → Modes, so you can turn it off from Quick Settings in one tap, or change what the mode does.
+- The *Automatic* switch pauses it without uninstalling.
 
-## Install
+Want the same thing on your Mac? [Offhours](https://github.com/Syzygianinfern0/offhours) asks what you opened the laptop for after work, and holds you to it.
 
-1. Download `brainrot-auto-<version>.apk` from the [latest release](https://github.com/Syzygianinfern0/brainrot-mode/releases/latest) and open it on the phone. Let Chrome or Files install unknown apps when asked, and tap through Play Protect's warning about an unknown app.
+## Quick start
+
+You'll need an Android phone on Android 15 or later.
+
+1. Download `brainrot-auto-<version>.apk` from the [latest release](https://github.com/Syzygianinfern0/brainrot-mode/releases/latest) and open it on the phone. Let Chrome or Files install it, and tap through Play Protect's warning about an unknown app.
 2. Open Brain Rot Auto and tap *Allow* on each setup step: Modes access, Usage access, Unrestricted battery, and Notifications (optional).
-3. If a switch is grayed out with "restricted setting", go to App info → ⋮ → *Allow restricted settings* and try again. The app has a button that opens App info.
+3. If a switch is grayed out with "restricted setting", open App info (the app has a button for it), tap ⋮ → *Allow restricted settings*, and try again.
 
-## Build it yourself
+That's it. Lock the phone and wait 5 minutes to see it work.
 
-With JDK 21, the Android SDK, and a phone connected over USB with USB debugging on:
+## Learn more
 
-```bash
-./build.sh     # javac + d8 + aapt2, no Gradle
-./install.sh   # installs and grants every permission over adb, no taps needed
-```
-
-See [docs/details.md](docs/details.md#building-from-source) for the exact SDK versions and signing.
+- [How it works](docs/details.md): what counts as asleep, how the app check works, every setting, and why it needs each permission
+- [Building it yourself](docs/details.md#building-from-source): no Gradle, one script to build and one to install over USB
 
 ## License
 
